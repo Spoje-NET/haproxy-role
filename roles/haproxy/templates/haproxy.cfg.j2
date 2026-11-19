@@ -76,6 +76,19 @@ frontend stats
     stats refresh 10s
     stats admin if TRUE
 
+{% for name, servers in (haproxy_resolvers | default({})).items() %}
+# Runtime DNS so backends given by hostname follow IP changes without reload
+resolvers {{ name }}
+{% for ns in servers %}
+    nameserver ns{{ loop.index }} {{ ns }}:53
+{% endfor %}
+    accepted_payload_size 8192
+    hold valid 10s
+    resolve_retries 3
+    timeout resolve 1s
+    timeout retry 1s
+
+{% endfor %}
 backend certbot
     log global
     mode http
@@ -101,7 +114,7 @@ backend {{ backend.name | replace('.', '_') }}
     http-check expect status {{ backend.expect }}
     {% endif %}
     cookie SERVERID insert indirect
-    server {{ backend.name | replace('.', '_') }} {{ backend.address }}{% if backend.ssl == true %} ssl verify none{% endif %} check
+    server {{ backend.name | replace('.', '_') }} {{ backend.address }}{% if backend.ssl == true %} ssl verify none{% endif %} check{{ (' resolvers ' ~ backend.resolvers ~ ' init-addr last,libc,none') if backend.resolvers is defined else '' }}
 {% endif %}
 {% endfor %}
 
