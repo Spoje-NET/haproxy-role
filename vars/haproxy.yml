@@ -70,7 +70,7 @@ haproxy_backend_servers:
     expect: 200
     ssl: false
   - name: vault.spojenet.cz
-    address: 10.11.25.174:8888
+    address: 10.11.56.174:8888
     ssl: false
   - name: gilgamesh.proxy.spojenet.cz
     address: 10.11.56.151:7400
@@ -83,7 +83,7 @@ haproxy_backend_servers:
     expect: 200
     ssl: true
   - name: wazuh.proxy.spojenet.cz
-    address: wazuh.spojenet.local:5601
+    address: 10.11.56.170:5601
     resolvers: spojenet_local
     httpchk: /app/login
     expect: 200
