@@ -4,12 +4,11 @@ certbot_admin_email: vitezslav.dvorak@spojenet.cz
 nodes:
   - haproxy.spojenet.cz
   - node2: 213.151.89.80
-# Backends addressed by a *.spojenet.local hostname resolve through the AD DNS
-# (10.11.25.3); the host's systemd-resolved also asks 10.11.0.251, which has
-# its own spojenet.local zone without these records.
+# Backends addressed by hostname resolve through 10.11.0.253. It serves
+# brevnov.czf, but has no record for wazuh.spojenet.local (spoje#20938).
 haproxy_resolvers:
   spojenet_local:
-    - 10.11.25.3
+    - 10.11.0.253
 # *.proxy.spojenet.cz is CNAME to haproxy.spojenet.cz
 haproxy_backend_servers:
   - name: jenkins.proxy.spojenet.cz
@@ -83,7 +82,7 @@ haproxy_backend_servers:
     expect: 200
     ssl: true
   - name: wazuh.proxy.spojenet.cz
-    address: 10.11.56.170:5601
+    address: wazuh.brevnov.czf:5601
     resolvers: spojenet_local
     httpchk: /app/login
     expect: 200
