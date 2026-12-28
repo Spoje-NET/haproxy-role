@@ -84,6 +84,11 @@ haproxy_backend_servers:
   - name: wazuh.proxy.spojenet.cz
     address: wazuh.brevnov.czf:5601
     resolvers: spojenet_local
+    # Wazuh's own CA (public part of /etc/wazuh-dashboard/ca/root-ca.pem);
+    # replace it when Wazuh is reinstalled. verifyhost is a name the
+    # dashboard certificate carries.
+    ca_file: wazuh-dashboard-ca.pem
+    verifyhost: wazuh
     httpchk: /app/login
     expect: 200
     ssl: true

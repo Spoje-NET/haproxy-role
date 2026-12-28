@@ -16,6 +16,24 @@
   ansible.builtin.set_fact:
     haproxy_version: "{{ haproxy_version_result.stdout | regex_search('HAProxy version ([0-9.]+)', '\\1') | first }}"
 
+- name: Create directory for backend CA certificates
+  ansible.builtin.file:
+    path: /etc/haproxy/ca
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Deploy CA certificates used to verify backends
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/etc/haproxy/ca/{{ item }}"
+    mode: '0644'
+    owner: root
+    group: root
+  loop: "{{ haproxy_backend_servers | selectattr('ca_file', 'defined') | map(attribute='ca_file') | unique | list }}"
+  notify: Restart haproxy
+
 - name: Copy configuration in place for HAProxy {{ haproxy_version }}
   ansible.builtin.template:
     src: haproxy.cfg.j2

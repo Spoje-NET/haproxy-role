@@ -50,6 +50,8 @@ The following variables can be customized to suit your needs:
   - `httpchk` (optional): The HTTP path to check for health monitoring (e.g., `/api/json`).
   - `expect` (optional): The expected HTTP status code for health checks (e.g., `200`).
   - `ssl`: Whether SSL is enabled for the backend server (`true` or `false`).
+  - `ca_file` (optional): CA certificate in `roles/haproxy/files/` used to verify the backend certificate. Without it the certificate is not verified.
+  - `verifyhost` (required with `ca_file`): Name the backend certificate must carry; also sent as SNI.
 - `haproxy_service_state`: Desired state of the HAProxy service (`started`, `stopped`, etc.).
 
 For a full list of variables, refer to `defaults/main.yml` and `vars/main.yml`.
